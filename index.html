@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Email signature</title>
+<style>body{margin:24px;background:#fff;color:#222;font-family:Arial,sans-serif}button{margin-top:20px;font-size:15px;padding:6px 14px}</style>
+</head>
+<body>
+<div id="sig"><table cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;font-family:Arial,Helvetica,sans-serif;"><tbody><tr><td style="padding:0 14px 0 0;vertical-align:middle;"><img src="https://lh3.googleusercontent.com/d/1GNaxXXm8cV3r_JB-8X-_zn3riyDXnpof" width="84" height="84" alt="Stan &ldquo;JR&rdquo; Zerkowski" style="display:block;border:0;width:84px;height:84px;border-radius:42px;"></td><td style="border-left:3px solid #FCC337;padding:2px 0 2px 14px;vertical-align:middle;"><div style="font-size:15px;font-weight:bold;color:#0E488B;line-height:20px;">Stan &ldquo;JR&rdquo; Zerkowski</div><div style="font-size:12px;color:#5E5E5E;line-height:18px;">Founder, Victory Youth</div><div style="font-size:12px;line-height:18px;padding-top:6px;"><a href="tel:+18593271047" style="color:#0E488B;text-decoration:none;">(859) 327-1047</a><span style="color:#B0B0B0;">&nbsp;&nbsp;|&nbsp;&nbsp;</span><a href="mailto:jr@victoryyouth.org" style="color:#0E488B;text-decoration:none;">jr@victoryyouth.org</a><span style="color:#B0B0B0;">&nbsp;&nbsp;|&nbsp;&nbsp;</span><a href="https://victoryyouth.org" style="color:#0E488B;text-decoration:none;">victoryyouth.org</a></div><div style="font-size:12px;line-height:18px;padding-top:6px;"><a href="https://victoryyouth.org/#donate" style="color:#0E488B;text-decoration:none;font-weight:bold;">Give a young person a place to come home to &rsaquo;</a></div></td></tr></tbody></table></div>
+<button id="copy" type="button">Copy</button> <span id="status"></span>
+<script>
+{
+const html="<table cellpadding=\"0\" cellspacing=\"0\" border=\"0\" style=\"border-collapse:collapse;font-family:Arial,Helvetica,sans-serif;\"><tbody><tr><td style=\"padding:0 14px 0 0;vertical-align:middle;\"><img src=\"https://lh3.googleusercontent.com/d/1GNaxXXm8cV3r_JB-8X-_zn3riyDXnpof\" width=\"84\" height=\"84\" alt=\"Stan &ldquo;JR&rdquo; Zerkowski\" style=\"display:block;border:0;width:84px;height:84px;border-radius:42px;\"></td><td style=\"border-left:3px solid #FCC337;padding:2px 0 2px 14px;vertical-align:middle;\"><div style=\"font-size:15px;font-weight:bold;color:#0E488B;line-height:20px;\">Stan &ldquo;JR&rdquo; Zerkowski</div><div style=\"font-size:12px;color:#5E5E5E;line-height:18px;\">Founder, Victory Youth</div><div style=\"font-size:12px;line-height:18px;padding-top:6px;\"><a href=\"tel:+18593271047\" style=\"color:#0E488B;text-decoration:none;\">(859) 327-1047</a><span style=\"color:#B0B0B0;\">&nbsp;&nbsp;|&nbsp;&nbsp;</span><a href=\"mailto:jr@victoryyouth.org\" style=\"color:#0E488B;text-decoration:none;\">jr@victoryyouth.org</a><span style=\"color:#B0B0B0;\">&nbsp;&nbsp;|&nbsp;&nbsp;</span><a href=\"https://victoryyouth.org\" style=\"color:#0E488B;text-decoration:none;\">victoryyouth.org</a></div><div style=\"font-size:12px;line-height:18px;padding-top:6px;\"><a href=\"https://victoryyouth.org/#donate\" style=\"color:#0E488B;text-decoration:none;font-weight:bold;\">Give a young person a place to come home to &rsaquo;</a></div></td></tr></tbody></table>";
+const txt="Stan \u201cJR\u201d Zerkowski\nFounder, Victory Youth\n(859) 327-1047 | jr@victoryyouth.org | victoryyouth.org";
+const st=document.getElementById('status');
+document.getElementById('copy').addEventListener('click',async()=>{
+  try{await navigator.clipboard.write([new ClipboardItem({'text/html':new Blob([html],{type:'text/html'}),'text/plain':new Blob([txt],{type:'text/plain'})})]);st.textContent='Copied.';return;}catch(e){}
+  try{const h=ev=>{ev.clipboardData.setData('text/html',html);ev.clipboardData.setData('text/plain',txt);ev.preventDefault();};document.addEventListener('copy',h);const r=document.execCommand('copy');document.removeEventListener('copy',h);st.textContent=r?'Copied.':"Couldn't copy. Try Chrome.";}catch(e){st.textContent="Couldn't copy. Try Chrome.";}
+});
+}
+</script>
+</body>
+</html>
